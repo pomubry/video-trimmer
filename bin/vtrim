@@ -9,6 +9,11 @@ var FFMPEG_OPTIONS = {
   HEVC: false,
   // encoding defaults to h264.
   EXEC_SYNC_OPTIONS: { stdio: "inherit" }
+  // -vf "crop=iw/3:ih:iw/3:0,scale=trunc(iw/2)*2:ih"
+  // if --crop-middle is present, 0 = every segment, else "1,2,3,[...]"
+  // or maybe marking it through timestamps.txt is better
+  // and maybe allow custom ffmpeg args per line
+  // ***maybe refactor config to use args first
 };
 var FILENAME_OPTIONS = {
   EXTENSION_NAME: "mp4",
@@ -163,7 +168,7 @@ function createFfmpegArgs({ input, timestampPairs, videoSegments }, { FPS, HEVC 
   }, []);
 }
 function getVideoSegmentRegExp(nameOnly, extensionName) {
-  const pattern = `${nameOnly}_\\d{3,4}\\.${extensionName}`;
+  const pattern = `^${nameOnly}_\\d{3,4}\\.${extensionName}$`;
   return new RegExp(pattern);
 }
 function outputFilenameFormatter(basename) {

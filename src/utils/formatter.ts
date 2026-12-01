@@ -96,7 +96,7 @@ export function createFfmpegArgs(
 }
 
 export function getVideoSegmentRegExp(nameOnly: string, extensionName: string) {
-  const pattern = `${nameOnly}_\\d{3,4}\\.${extensionName}`;
+  const pattern = `^${nameOnly}_\\d{3,4}\\.${extensionName}$`;
   return new RegExp(pattern);
 }
 
