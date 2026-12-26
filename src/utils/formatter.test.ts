@@ -146,6 +146,44 @@ describe("createFFmpegScripts", () => {
     expect(createFfmpegArgs(obj, FFMPEG_OPTIONS)).toEqual(ffmpegScripts);
   });
 
+  test("Should apply libsvtav1 encoding if set in config", () => {
+    const obj: FFmpegArguments = {
+      input,
+      timestampPairs: [
+        ["00:00:00.000", "00:01:00.000"],
+        ["00:02:00.000", "00:03:00.000"],
+        ["00:04:00.000", "00:05:00.000"],
+      ],
+      videoSegments: [],
+    };
+
+    const ffmpegScripts = obj.timestampPairs.map((pair, idx) => {
+      return [
+        "-v",
+        "warning",
+        "-nostats",
+        "-ss",
+        pair[0],
+        "-to",
+        pair[1],
+        "-i",
+        input,
+        "-crf",
+        "30",
+        "-preset",
+        "6",
+        "-c:v",
+        "libsvtav1",
+        "-pix_fmt",
+        "yuv420p10le",
+        path.join(basename, `${basename}_${videoCounter(idx + 1)}.mp4`),
+      ];
+    });
+
+    vi.spyOn(FFMPEG_OPTIONS, "LIBSVTAV1", "get").mockReturnValueOnce(true);
+    expect(createFfmpegArgs(obj, FFMPEG_OPTIONS)).toEqual(ffmpegScripts);
+  });
+
   test("Should apply framerate set in config", () => {
     const obj: FFmpegArguments = {
       input,

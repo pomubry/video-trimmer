@@ -4,6 +4,7 @@ export const FFMPEG_OPTIONS: FFmpegConfig = {
   OFFSET: 0, // offset in seconds.
   FPS: 0, // override in case of low fps from VFR inputs.
   HEVC: false, // encoding defaults to h264.
+  LIBSVTAV1: false,
   EXEC_SYNC_OPTIONS: { stdio: "inherit" },
 };
 

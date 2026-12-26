@@ -37,24 +37,37 @@ export function videoCounter(counter: number) {
 
 export function createFfmpegArgs(
   { input, timestampPairs, videoSegments }: FFmpegArguments,
-  { FPS, HEVC }: FFmpegConfig,
+  { FPS, HEVC, LIBSVTAV1 }: FFmpegConfig,
 ) {
   const basename = path.parse(input).name;
 
-  const encoder = HEVC
-    ? [
-        "-x265-params",
-        "log-level=error",
-        "-crf",
-        "23",
-        "-c:v",
-        "libx265",
-        "-pix_fmt",
-        "yuv420p10le",
-        "-tag:v",
-        "hvc1",
-      ]
-    : ["-crf", "18", "-c:v", "h264"];
+  let encoder = ["-crf", "18", "-c:v", "h264"];
+
+  if (HEVC) {
+    encoder = [
+      "-x265-params",
+      "log-level=error",
+      "-crf",
+      "23",
+      "-c:v",
+      "libx265",
+      "-pix_fmt",
+      "yuv420p10le",
+      "-tag:v",
+      "hvc1",
+    ];
+  } else if (LIBSVTAV1) {
+    encoder = [
+      "-crf",
+      "30",
+      "-preset",
+      "6",
+      "-c:v",
+      "libsvtav1",
+      "-pix_fmt",
+      "yuv420p10le",
+    ];
+  }
 
   const fps = FPS === 0 ? [] : ["-r", FPS.toString()];
 

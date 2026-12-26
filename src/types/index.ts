@@ -18,6 +18,7 @@ export interface FFmpegConfig {
   OFFSET: number;
   FPS: number;
   HEVC: boolean;
+  LIBSVTAV1: boolean;
   EXEC_SYNC_OPTIONS: ExecSyncOptions;
 }
 
